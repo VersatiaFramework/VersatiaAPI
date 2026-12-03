@@ -16,6 +16,7 @@ catalog {
         library("versatia-ksp", "dev.versatia", "VersatiaAPI-ksp").versionRef("versatia")
         library("versatia-starter", "dev.versatia", "VersatiaStarter").versionRef("versatia")
         library("versatia-database", "dev.versatia", "VersatiaModule-Database").versionRef("versatia")
+        library("versatia-itemviews", "dev.versatia", "VersatiaModule-ItemViews").versionRef("versatia")
     }
 }
 
