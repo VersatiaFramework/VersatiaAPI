@@ -735,6 +735,15 @@ of them is `@Primary` for every combination of the plugins their `@ConditionalOn
 rule of [ambiguous dependencies](#compile-time-checks). The runtime applies the same rule between
 plugins; see `docs/messages.md` of VersatiaCore.
 
+## Server tags
+
+`@ServerTag` (`text`) works the same way for `ServerTagEnhancementProcessor`
+(`TextProcessors.SERVER_TAG`), with the annotation's `name` among the element's arguments. The
+class implements `ArgumentTag`. The compile-time checks (`ksp.text.ServerTagCheck`) reject a class
+that is no `ArgumentTag`, a name a tag cannot have or one starting with `versatia-`, and two
+classes of one plugin adding one name, in either case, under the rule of server presentations;
+MiniMessage's own names are left to the runtime, since the processor does not see Adventure.
+
 ## Background tasks and coroutines
 
 The `task` package makes work over time a coroutine of the plugin. Its definitions:

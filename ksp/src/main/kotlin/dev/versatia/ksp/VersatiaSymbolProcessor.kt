@@ -10,6 +10,7 @@ import dev.versatia.ksp.lifecycle.FunctionCollector
 import dev.versatia.ksp.model.DescriptorGenerator
 import dev.versatia.ksp.model.DescriptorModel
 import dev.versatia.ksp.text.ServerPresentationCheck
+import dev.versatia.ksp.text.ServerTagCheck
 import com.google.devtools.ksp.KspExperimental
 import com.google.devtools.ksp.getClassDeclarationByName
 import com.google.devtools.ksp.processing.Dependencies
@@ -81,6 +82,7 @@ internal class VersatiaSymbolProcessor(private val environment: SymbolProcessorE
         BeanGraphValidator.validate(beans, functions, plugin, subclasses.mapNotNull { it.clazz }.distinct(), pluginTypes, unprovidable::reasonFor)
             .forEach { reporter.fail(it.node, it.message) }
         ServerPresentationCheck.validate(beans).forEach { reporter.fail(it.node, it.message) }
+        ServerTagCheck.validate(beans).forEach { reporter.fail(it.node, it.message) }
         if (reporter.hadErrors) return
 
         val packageName = mainClass.packageName.asString()

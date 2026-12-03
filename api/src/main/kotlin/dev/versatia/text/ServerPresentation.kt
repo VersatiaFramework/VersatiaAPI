@@ -35,4 +35,5 @@ annotation class ServerPresentation(val style: String = "")
 @VersatiaInternalApi
 object TextProcessors {
     const val SERVER_PRESENTATION = "dev.versatia.text.ServerPresentationEnhancementProcessor"
+    const val SERVER_TAG = "dev.versatia.text.ServerTagEnhancementProcessor"
 }
