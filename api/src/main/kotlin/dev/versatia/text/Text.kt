@@ -58,6 +58,15 @@ interface Text {
     fun argumentNames(input: String): Set<String>
 
     /**
+     * Fails as [parse] would for a tag of [input] that does not exist where it stands, with an
+     * [UnknownTagException], without any argument: how a plugin checks the texts of its own files
+     * when it reads them, so a mistake fails its start or reload instead of a player's view.
+     * Braces are not read and tags registered with [tag] are not called, so those must be
+     * registered before the check.
+     */
+    fun check(input: String)
+
+    /**
      * Teaches this instance how values of [type] appear in text. A value that is [Presentable]
      * describes itself first; then come the types nearest to the value's class among those
      * registered here and those of the server's [ServerPresentation]s, the server's first for the
