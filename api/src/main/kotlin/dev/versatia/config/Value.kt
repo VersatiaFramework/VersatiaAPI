@@ -19,7 +19,10 @@ import kotlin.time.Duration
  * of those listed in [ValueTypes], or any other with a [mapper] that reads it. A value that is
  * missing is an error unless the type is nullable; a value of the wrong shape is always one, and
  * nothing is set when any value of the plugin fails. Nothing falls back to a file shipped in the
- * JAR. In the primary constructor of a bean the property is a `var`, whose value is read before
+ * JAR, which only completes the file: at the plugin's start, never at a reload, a key a property
+ * of a non-nullable type reads, which the file lacks and the JAR's copy has, is first appended to
+ * the file with its comments, so that a new version of the plugin brings its new settings to an
+ * existing file. In the primary constructor of a bean the property is a `var`, whose value is read before
  * the bean is created and passed to the constructor, or a `val` of a [PreviousValueTracking],
  * which receives a cell holding the value; both are updated at every reload. See
  * docs/enhancements.md.

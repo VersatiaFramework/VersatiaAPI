@@ -23,6 +23,10 @@ slf4j = "2.0.9"
 # (InvUI 2.4.0-2.5.x support Minecraft 26.3 only; its own repository, declared where it is used)
 invui = "2.5.2"
 shadow = "9.6.1"
+# The ItemViews module's implementation compiles against the server through Paper's development bundle
+paperweight = "2.0.0-beta.24"
+# The Citizens API for VersatiaNpcs; its own repository, declared where it is used
+citizens = "2.0.44-SNAPSHOT"
 # The VaultUnlocked economy API, a soft dependency; its plugin is named Vault on the server
 vaultunlocked = "2.20"
 # Tests of plugins against a mocked Paper 26.3 server
@@ -50,6 +54,7 @@ testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version
 slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
 invui = { module = "xyz.xenondevs.invui:invui", version.ref = "invui" }
 vaultunlocked-api = { module = "net.milkbowl.vault:VaultUnlockedAPI", version.ref = "vaultunlocked" }
+citizens = { module = "net.citizensnpcs:citizens-main", version.ref = "citizens" }
 mockbukkit = { module = "org.mockbukkit.mockbukkit:mockbukkit-v26.3", version.ref = "mockbukkit" }
 # Version aligned by the JUnit BOM that kotlin("test") brings
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
@@ -58,3 +63,4 @@ junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
+paperweight-userdev = { id = "io.papermc.paperweight.userdev", version.ref = "paperweight" }
