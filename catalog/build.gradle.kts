@@ -1,6 +1,8 @@
+import com.vanniktech.maven.publish.VersionCatalog
+
 plugins {
     `version-catalog`
-    `maven-publish`
+    alias(libs.plugins.central.publish)
 }
 
 group = "dev.versatia"
@@ -20,11 +22,11 @@ catalog {
     }
 }
 
-publishing {
-    publications {
-        create<MavenPublication>("maven") {
-            artifactId = "VersatiaCatalog"
-            from(components["versionCatalog"])
-        }
+mavenPublishing {
+    configure(VersionCatalog())
+    coordinates(project.group.toString(), "VersatiaCatalog", project.version.toString())
+    pom {
+        name = "VersatiaCatalog"
+        description = "Versatia, a Kotlin framework for Paper plugins: the Gradle version catalog of its artifacts and third-party versions."
     }
 }

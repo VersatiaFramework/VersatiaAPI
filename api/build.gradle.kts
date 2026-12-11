@@ -1,9 +1,12 @@
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.KotlinJvm
+import com.vanniktech.maven.publish.SourcesJar
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     kotlin("jvm")
     `java-library`
-    `maven-publish`
+    alias(libs.plugins.central.publish)
 }
 
 group = "dev.versatia"
@@ -34,7 +37,6 @@ dependencies {
 java {
     sourceCompatibility = JavaVersion.VERSION_25
     targetCompatibility = JavaVersion.VERSION_25
-    withSourcesJar()
 }
 
 kotlin {
@@ -51,11 +53,12 @@ tasks.test {
     environment("VERSATIA_TEST_SECRET", "from-the-environment")
 }
 
-publishing {
-    publications {
-        create<MavenPublication>("maven") {
-            artifactId = "VersatiaAPI"
-            from(components["java"])
-        }
+// Maven Central requires a javadoc JAR; the documentation is on versatia.dev, so it is empty
+mavenPublishing {
+    configure(KotlinJvm(javadocJar = JavadocJar.Empty(), sourcesJar = SourcesJar.Sources()))
+    coordinates(project.group.toString(), "VersatiaAPI", project.version.toString())
+    pom {
+        name = "VersatiaAPI"
+        description = "Versatia, a Kotlin framework for Paper plugins: the API plugins compile against."
     }
 }

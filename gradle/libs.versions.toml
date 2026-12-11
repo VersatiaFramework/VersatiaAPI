@@ -31,6 +31,8 @@ citizens = "2.0.44-SNAPSHOT"
 vaultunlocked = "2.20"
 # Tests of plugins against a mocked Paper 26.3 server
 mockbukkit = "4.123.0"
+# Publishes to Maven Central (see docs/build.md)
+central-publish = "0.37.0"
 
 [libraries]
 paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
@@ -60,6 +62,7 @@ mockbukkit = { module = "org.mockbukkit.mockbukkit:mockbukkit-v26.3", version.re
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 
 [plugins]
+central-publish = { id = "com.vanniktech.maven.publish", version.ref = "central-publish" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }

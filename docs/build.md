@@ -49,7 +49,7 @@ the `ksp -> api` project dependency from `api`'s publication, so the published `
 - Paper 26.3 requires Java 25, so both modules target JVM 25. Any JDK 25 or newer can compile
   the project; no Gradle toolchain download is configured.
 - Gradle comes from the wrapper (`gradlew`), so nothing has to be installed globally.
-- `withSourcesJar()` publishes a sources JAR next to each binary.
+- Each binary is published with a sources JAR (see [Publishing](#publishing)).
 - Neither module runs in explicit API mode: declarations rely on the default visibility and on
   inferred return types, see [api.md](api.md). Almost everything in `ksp` is `internal`; it is a
   tool, not an API.
@@ -124,21 +124,51 @@ Run them with `./gradlew test`; `./gradlew build` runs them as well.
 
 ## Publishing
 
-`api` and `ksp` each have a single `maven` publication from their `java` component: POM, Gradle
-Module Metadata (`.module`), binary JAR and sources JAR; `catalog` publishes the TOML file.
+All three modules apply [gradle-maven-publish-plugin](https://vanniktech.github.io/gradle-maven-publish-plugin/)
+(`com.vanniktech.maven.publish`). `api` and `ksp` each have a single `maven` publication: POM,
+Gradle Module Metadata (`.module`), binary, sources and javadoc JARs; `catalog` publishes the TOML
+file. The javadoc JAR is empty: Maven Central requires one, and the documentation is on
+versatia.dev. The POM metadata Central requires of every artifact (license, developer, SCM) is in
+the root build script, name and description in each module's.
 
 Gradle consumers read the `.module` file, which keeps the `compileOnlyApi` / `api` distinction
 exactly. Maven consumers read the POM, where both appear with `compile` scope.
 
-For now the only target is the local Maven repository:
+For development, publish to the local Maven repository:
 
 ```bash
 ./gradlew publishToMavenLocal
 ```
 
 Artifacts land in `~/.m2/repository/dev/versatia/VersatiaAPI/<version>/` and
-`.../VersatiaAPI-ksp/<version>/`. A remote repository can be added later under
-`publishing.repositories` without changing the publications.
+`.../VersatiaAPI-ksp/<version>/`.
+
+A snapshot goes to Maven Central's snapshot repository
+(`https://central.sonatype.com/repository/maven-snapshots/`), for which the namespace
+`dev.versatia` has snapshots enabled:
+
+```bash
+./gradlew publishToMavenCentral -PversatiaVersion=0.0.1-SNAPSHOT
+```
+
+It needs a Central Portal user token as `mavenCentralUsername` and `mavenCentralPassword` in
+`~/.gradle/gradle.properties`, never in a repository. A snapshot is public, can be published again
+over itself and is deleted after 90 days.
+
+Every publication is signed when a GPG key is configured (`signing.keyId`, `signing.password` and
+`signing.secretKeyRingFile` in `~/.gradle/gradle.properties`); without one, as in CI, publications
+stay unsigned. Maven Central requires the signatures of a release and checks them against the public
+key on keyserver.ubuntu.com, so the signing key is a primary key without signing subkeys. A released
+version can never be changed or removed.
+
+A release is uploaded with a version without `-SNAPSHOT` and waits in the Central Portal under
+*Deployments*, which validates it, until it is published or dropped there; the build does not wait
+for the validation. The plugin's documentation asks for no configuration cache here
+(Gradle issue 22779):
+
+```bash
+./gradlew publishToMavenCentral -PversatiaVersion=<version> --no-configuration-cache
+```
 
 ## Configuration cache
 
